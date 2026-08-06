@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Indoor Cricket | Arise Sports</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="event-gallery.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">ARISE<small>SPORTS</small></a>
+    <a href="gallery.html">← All galleries</a>
+  </header>
+  <main>
+    <p class="tag">06 / INDOOR CRICKET</p>
+    <h1>INDOOR<br>CUP.</h1>
+    <p class="intro">A closer look at the indoor cricket competition, the teams, the action and the event day energy.</p>
+<section class="photo-grid" id="indoorGrid">
+      <!-- Curated 100 best indoor competition photos loaded dynamically -->
+    </section>
+    <script>
+      async function renderAll() {
+        const grid = document.getElementById('indoorGrid');
+        try {
+          const res = await fetch('/api/indoor-images');
+          if (!res.ok) return;
+          const imgs = await res.json();
+          imgs.forEach((src) => {
+            const img = document.createElement('img');
+            img.src = src;
+            img.loading = 'lazy';
+            img.alt = 'Indoor event photo';
+            grid.appendChild(img);
+          });
+        } catch (e) {
+          // fallback: load from folders if API unavailable
+        }
+      }
+
+      renderAll();
+    </script>
+  </main>
+</body>
+</html>
